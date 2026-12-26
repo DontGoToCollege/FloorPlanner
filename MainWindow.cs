@@ -49,9 +49,11 @@ internal sealed class MainWindow : Window
     private bool _sync;
     private string? _path;
 
+    static readonly string NameVersion = "Floor Planner " + typeof(MainWindow).Assembly.GetName().Version!.ToString(3);
+
     public MainWindow()
     {
-        Title = "Floor Planner";
+        Title = NameVersion;
         Width = 1360; Height = 880;
         MinWidth = 900; MinHeight = 620;
         Background = Theme.Window;
@@ -511,7 +513,7 @@ internal sealed class MainWindow : Window
     {
         _canvas.NewPlan();
         _path = null;
-        Title = "Floor Planner";
+        Title = NameVersion;
         _canvas.SetHud("Drag a rectangle to create the parent floor.");
         SyncPanel();
     }
@@ -535,7 +537,7 @@ internal sealed class MainWindow : Window
             }
             _canvas.LoadDocument(doc);
             _path = dlg.FileName;
-            Title = $"Floor Planner — {Path.GetFileName(_path)}";
+            Title = $"{NameVersion} — {Path.GetFileName(_path)}";
             _canvas.SetHud($"Opened {Path.GetFileName(_path)}");
         }
         catch (Exception ex)
@@ -568,7 +570,7 @@ internal sealed class MainWindow : Window
         {
             File.WriteAllText(target!, _canvas.Doc.ToJson());
             _path = target;
-            Title = $"Floor Planner — {Path.GetFileName(_path)}";
+            Title = $"{NameVersion} — {Path.GetFileName(_path)}";
             _canvas.SetHud($"Saved to {Path.GetFileName(_path)}");
         }
         catch (Exception ex)

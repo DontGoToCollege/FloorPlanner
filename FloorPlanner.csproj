@@ -5,6 +5,7 @@
     <TargetFramework>net8.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <LangVersion>latest</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
 
@@ -14,7 +15,7 @@
 
     <AssemblyName>FloorPlanner</AssemblyName>
     <RootNamespace>FloorPlanner</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <Product>Floor Planner</Product>
 
     <!-- Self-contained single file publish -->
